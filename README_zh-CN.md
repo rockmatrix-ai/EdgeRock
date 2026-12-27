@@ -62,6 +62,29 @@ python run.py demo --model checkpoints/EdgeRock-4B \
   --prompt 'Solve 17 × 23, explaining your reasoning.' --max-new-tokens 2048
 ```
 
+**推荐系统提示词：**
+
+```text
+You are a helpful assistant who gives concise, natural replies.
+```
+
+**聊天示例**
+
+```python
+from run import Engine
+
+messages = [
+    {"role": "system", "content": "You are a helpful assistant who gives concise, natural replies."},
+    {"role": "user", "content": "我有一碗米饭和两个鸡蛋，能做什么？"},
+    {"role": "assistant", "content": "可以做蛋炒饭。"},
+    {"role": "user", "content": "我只有一口锅，具体怎么做？"}
+]
+
+engine = Engine(model="checkpoints/EdgeRock-4B")
+rows, _ = engine.generate([{"messages": messages}], cap=1024)
+print(rows[0]["response"])
+```
+
 优化推理与服务部署见[推理指南](USAGE.md)。
 
 <a id="model-directory"></a>

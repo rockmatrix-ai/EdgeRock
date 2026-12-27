@@ -100,6 +100,30 @@ curl http://127.0.0.1:8000/v1/chat/completions \
 
 The server supports `GET /v1/models`, text chat completions, SSE streaming, and token usage. It serializes generation calls; native frameworks provide scheduling for concurrent independent API requests. The batch endpoint at `/` accepts a `messages` array or a `prompts` array.
 
+**Recommended system prompt:**
+
+```text
+You are a helpful assistant who gives concise, natural replies.
+```
+
+**Chat example**
+
+```bash
+curl http://127.0.0.1:8000/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "EdgeRock-4B",
+    "messages": [
+      {"role": "system", "content": "You are a helpful assistant who gives concise, natural replies."},
+      {"role": "user", "content": "I have a bowl of rice and two eggs. What can I make?"},
+      {"role": "assistant", "content": "You could make egg fried rice."},
+      {"role": "user", "content": "How do I make it using just one pan?"}
+    ],
+    "max_tokens": 1024,
+    "stream": false
+  }'
+```
+
 ## Precision profiles
 
 | Profile | Weights / MLP / output head | Local and anchor KV | GDN decode state storage | GDN updates / normalization / gates |

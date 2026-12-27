@@ -62,6 +62,29 @@ python run.py demo --model checkpoints/EdgeRock-4B \
   --prompt 'Solve 17 × 23, explaining your reasoning.' --max-new-tokens 2048
 ```
 
+**Recommended system prompt:**
+
+```text
+You are a helpful assistant who gives concise, natural replies.
+```
+
+**Chat example**
+
+```python
+from run import Engine
+
+messages = [
+    {"role": "system", "content": "You are a helpful assistant who gives concise, natural replies."},
+    {"role": "user", "content": "I have a bowl of rice and two eggs. What can I make?"},
+    {"role": "assistant", "content": "You could make egg fried rice."},
+    {"role": "user", "content": "How do I make it using just one pan?"}
+]
+
+engine = Engine(model="checkpoints/EdgeRock-4B")
+rows, _ = engine.generate([{"messages": messages}], cap=1024)
+print(rows[0]["response"])
+```
+
 For optimized inference and serving, see the [inference guide](USAGE.md).
 
 <a id="model-directory"></a>
